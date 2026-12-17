@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Altare · 云端入口</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --ink:#1c1f24; --ink-2:#5b6472;
+    --line:#e6e9ee; --accent:#2f6df6; --accent-2:#0f9d76;
+    --amber:#c77700; --purple:#7c5cff; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(15,157,118,.12)}
+  .badge{font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+  .hero{padding:56px 0 40px;text-align:left}
+  .hero h1{font-size:34px;line-height:1.25;letter-spacing:-.5px;font-weight:650}
+  .hero p{margin-top:14px;color:var(--ink-2);font-size:16px;max-width:620px}
+  .hero code{background:#eef1f6;border-radius:6px;padding:2px 7px;font-size:14px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;position:relative;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,50,.06)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.4px;padding:3px 9px;border-radius:6px;margin-bottom:14px}
+  .tag.a{color:var(--accent);background:#edf3ff}
+  .tag.b{color:var(--amber);background:#fff4e5}
+  .tag.c{color:var(--purple);background:#f1edff}
+  .card h2{font-size:17px;font-weight:600;margin-bottom:8px}
+  .card p{font-size:13px;color:var(--ink-2)}
+  .cmd{
+    display:block;margin-top:16px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:12px;color:#30405c;background:#f4f6fa;border:1px solid var(--line);
+    border-radius:8px;padding:9px 11px;overflow-x:auto;white-space:nowrap;
+  }
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:48px}
+  .panel h2{font-size:16px;font-weight:600;margin-bottom:4px}
+  .panel .sub{font-size:13px;color:var(--ink-2);margin-bottom:16px}
+  .steps{display:grid;gap:12px}
+  .step{display:flex;gap:12px;align-items:flex-start;font-size:13.5px}
+  .num{
+    flex:0 0 24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:1px;
+  }
+  .step b{font-weight:600}
+  .step .hint{color:var(--ink-2)}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span> My Altare</div>
+    <span class="badge">● 在线 · Always Free</span>
+  </header>
+
+  <section class="hero">
+    <h1>一台服务器，<br>把本地服务带到公网。</h1>
+    <p>这里记录了我用 Altare 打开的三个入口：<strong>内网穿透</strong>把本机的 <code>localhost:3000</code> 暴露成 HTTPS 地址，<strong>网站托管</strong>让代码 push 即上线，<strong>反向代理</strong>把域名请求转发到后端。免费额度足够起步。</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <span class="tag a">TUNNELS</span>
+      <h2>内网穿透</h2>
+      <p>无需路由器端口映射，NAT/防火墙内也能把本地端口发布到公网，自动重连。</p>
+      <code class="cmd">altr tunnel 3000</code>
+    </div>
+    <div class="card">
+      <span class="tag b">APP HOSTING</span>
+      <h2>网站托管</h2>
+      <p>连接 GitHub 仓库，自动构建、健康检查，每次 push 上线一个新版本，自带证书。</p>
+      <code class="cmd">altr deploy my-site</code>
+    </div>
+    <div class="card">
+      <span class="tag c">EDGE / PROXY</span>
+      <h2>反向代理</h2>
+      <p>用自有域名和边缘函数做鉴权、缓存与转发，后端躲在私有网络里。</p>
+      <code class="cmd">altr functions deploy api</code>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>落地顺序</h2>
+    <p class="sub">先把网站跑起来看到地址，再把本机服务穿透出去。</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>装 altr 并登录</b> <span class="hint">→ PowerShell 下载 exe，altr login 浏览器核对验证码</span></div></div>
+      <div class="step"><span class="num">2</span><div><b>网站上线</b> <span class="hint">→ 控制台 New app 连 GitHub 选模板，push 后自动得到 *.go.altare.global 地址</span></div></div>
+      <div class="step"><span class="num">3</span><div><b>开内网穿透</b> <span class="hint">→ 本机起 python -m http.server 3000，另开终端 altr tunnel 3000</span></div></div>
+      <div class="step"><span class="num">4</span><div><b>加反向代理</b> <span class="hint">→ 自有域名 CNAME 指向，Edge Function 转发到后端</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>My Altare · 免费档：2 条 HTTPS 隧道 · 4 台服务器 · 5 个域名</span>
+    <span>需要 TCP 隧道 / 固定域名再升级 Plus</span>
+  </footer>
+</div>
+</body>
+</html>
